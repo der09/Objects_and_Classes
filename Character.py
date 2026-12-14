@@ -38,7 +38,9 @@ class Character:
             print(f"{self.name} has no more potions left to use")
         else: 
             self.potions -= 1
-            self.health = min(100, self.health + 25)
+            self.health = self.health + 25
+            if self.health > 100: 
+                self.health = 100
             print(f"{self.name} now has {self.health}/100 health and {self.potions} potions.")
 
     # training 
@@ -46,7 +48,9 @@ class Character:
         if self.health == 0: 
             print(f"{self.name} is knocked out and can't train")
             return 
-        self.attack_power = min(50, self.attack_power + 5)
+        self.attack_power = self.attack_power + 5
+        if self.attack_power > 50: 
+            self.attack_power = 50
         print(f"{self.name} now has {self.attack_power} attack power")
 
     # resting 
